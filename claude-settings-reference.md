@@ -167,6 +167,7 @@ OS-level isolation for Bash commands — applies only to shell commands, not to 
 ```json
 "sandbox": {
   "enabled": true,
+  "autoAllowBashIfSandboxed": false,
   "filesystem": {
     "denyRead": [
       "~/.aws/**",
@@ -191,6 +192,8 @@ OS-level isolation for Bash commands — applies only to shell commands, not to 
   }
 }
 ```
+
+**`autoAllowBashIfSandboxed: false`** is required. It defaults to `true`, which auto-approves any Bash command that can run inside the sandbox — bypassing `allow`/`ask` rules and `dontAsk` mode, so commands outside the `allow` list run without a prompt or denial.
 
 `sandbox.filesystem.denyRead` is enforced at the OS level and covers arbitrary subprocesses (Python, Node, etc.) — not just Claude's own tool calls. This is stronger enforcement than `permissions.deny` alone.
 

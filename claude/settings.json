@@ -146,6 +146,7 @@
     },
     "sandbox": {
         "enabled": true,
+        "autoAllowBashIfSandboxed": false,
         "filesystem": {
             "denyRead": [
                 "~/.aws/**",
